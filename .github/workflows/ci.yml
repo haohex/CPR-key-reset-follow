@@ -39,10 +39,14 @@ jobs:
         run: |
           git init /tmp/cpr-sdk
           git -C /tmp/cpr-sdk remote add origin https://github.com/zyycn/codex-proxy-rs.git
-          git -C /tmp/cpr-sdk fetch --depth 1 origin bd69329a37264eb28967e07bd1d5622472af747c
+          rev=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["dependencies"]["gateway-plugin-sdk"]["rev"])')
+          git -C /tmp/cpr-sdk fetch --depth 1 origin "$rev"
           git -C /tmp/cpr-sdk checkout --detach FETCH_HEAD
           cargo build --manifest-path /tmp/cpr-sdk/backend/Cargo.toml -p codex-proxy-plugin-cli --locked
       - run: /tmp/cpr-sdk/backend/target/debug/cpr-plugin package --manifest plugin.json --binary target/release/key-reset-follow --target ${{ matrix.target }} --resource-map web=frontend/dist --output-dir dist
+      - name: 校验安装包协议与版本
+        run: |
+          tar -xOf dist/*.tar.gz plugin.json | jq -e --arg version "$(jq -r .version plugin.json)" '.package.protocolVersion == 9 and .version == $version'
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
