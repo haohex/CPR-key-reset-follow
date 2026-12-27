@@ -24,7 +24,7 @@ GCC 15 默认 C23，会让 ring 的 C 代码依赖 glibc 2.38 符号；交叉编
 
 ## 打包
 
-检出官方 CPR v3.45.2 提交 `bd69329a37264eb28967e07bd1d5622472af747c`，在其目录运行：
+检出官方 CPR v3.70.0 提交 `e110812fe1b6726459ce709ec11e7cb4f59c9643`，在其目录运行：
 
 ```sh
 cargo +1.99.1 build --manifest-path backend/Cargo.toml -p codex-proxy-plugin-cli --locked
@@ -41,7 +41,7 @@ done
 (cd dist && sha256sum --check *.sha256)
 ```
 
-检查包内 manifest 的 RPC 为 7、management 为 2、maintenance 为 1，并核对实际二进制架构和动态库要求。
+检查包内 manifest 的 RPC 为 9、management 为 2、maintenance 为 1，并核对实际二进制架构和动态库要求。
 
 ## 发布
 
@@ -51,7 +51,7 @@ CI 仅手动触发，不在 push、PR 或标签事件上自动构建。本地全
 
 ## 用户宿主测试清单
 
-在隔离 CPR v3.45.2 环境用合成数据检查：
+在隔离 CPR v3.70.0 环境用合成数据检查：
 
 - 从旧版更新后能启用，管理页面可读取与保存，原有设置、关联、状态和中间件失败策略保留。
 - Key 重置：换周只重置一次，日用量与周用量同时清零，未知结果不自动重试。

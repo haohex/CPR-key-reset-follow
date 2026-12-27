@@ -52,6 +52,7 @@ fn exact_window_identity_is_required() {
 fn manifest_matches_target_contract() {
     let manifest =
         gateway_plugin_sdk::Manifest::from_author_slice(include_bytes!("../plugin.json")).unwrap();
+    assert_eq!(gateway_plugin_sdk::PROTOCOL_VERSION, 9);
     for (host, allowed) in [
         ("3.18.3", false),
         ("3.29.2", false),
@@ -59,8 +60,10 @@ fn manifest_matches_target_contract() {
         ("3.41.0", false),
         ("3.45.1", false),
         ("3.45.2-beta.1", false),
-        ("3.45.2", true),
-        ("3.46.0", true),
+        ("3.45.2", false),
+        ("3.69.0", false),
+        ("3.70.0-rc.2", false),
+        ("3.70.0", true),
         ("4.0.0", true),
     ] {
         assert_eq!(
